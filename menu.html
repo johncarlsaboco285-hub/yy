@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CHILLAX COFFEE | Menu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">CHILLAX COFFEE</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="section">
+  <h2 class="section-title">Our Menu</h2>
+
+  <!-- DRINKS -->
+  <h3 class="menu-category">🥤 Drinks</h3>
+  <div class="menu-container">
+    <div class="menu-card">
+      <img src="https://www.errenskitchen.com/wp-content/uploads/2014/08/lemon-Iced-Tea.jpg">
+      <h4>Iced Tea</h4>
+      <p>Cold-brewed tea with a refreshing, lightly sweet taste.</p>
+      <p class="price">₱60</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse1.explicit.bing.net/th/id/OIP.WtvcokzDBqa2GZyXCkqs8AHaEJ?cb=defcache2&pid=ImgDet&defcache=1&w=203&h=113&c=7&o=7&rm=3">
+      <h4>Chocolate Drink</h4>
+      <p>Rich cocoa drink topped with smooth creamy foam.</p>
+      <p class="price">₱90</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.iJEdMCFml3nTz4EOAy4yrgHaFq?cb=defcache2&pid=ImgDet&defcache=1&w=203&h=155&c=7&o=7&rm=3">
+      <h4>Lemonade</h4>
+      <p>Freshly squeezed lemons with a cool, zesty finish.</p>
+      <p class="price">₱70</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASTRIES -->
+  <h3 class="menu-category">🥐 Pastries</h3>
+  <div class="menu-container">
+    <div class="menu-card">
+      <img src="https://www.bing.com/th/id/OIP.ZOVhP20rGllSZMqF4fO5kQHaEJ?w=328&h=184&c=7&r=0&o=7&cb=defcache2&pid=1.7&rm=3&defcache=1">
+      <h4>Croissant</h4>
+      <p>Golden, flaky pastry baked fresh every morning.</p>
+      <p class="price">₱85</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.eAyBkygejHCJXALXE2WG8AHaE8?cb=defcache2&pid=ImgDet&defcache=1&w=189&h=126&c=7&o=7&rm=3">
+      <h4>Muffin</h4>
+      <p>Soft, moist muffin with a lightly sweet crumb.</p>
+      <p class="price">₱75</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.-2uMpNOi63Na9wIK2rXTrwHaE8?cb=defcache2&pid=ImgDet&defcache=1&w=189&h=126&c=7&o=7&rm=3">
+      <h4>Cinnamon Roll</h4>
+      <p>Warm cinnamon layers drizzled with sweet glaze.</p>
+      <p class="price">₱95</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COFFEE -->
+  <h3 class="menu-category">☕ Coffee</h3>
+  <div class="menu-container">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a">
+      <h4>Espresso</h4>
+      <p>Strong, bold coffee shot with rich aroma.</p>
+      <p class="price">₱80</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.TdsuUZcRQOExvPcnAW-cqAHaE7?cb=defcache2&pid=ImgDet&defcache=1&w=189&h=125&c=7&o=7&rm=3">
+      <h4>Latte</h4>
+      <p>Espresso blended with steamed milk for a smooth taste.</p>
+      <p class="price">₱110</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.HwLpSgE4Qx_jZeWVXL_-fwHaEp?cb=defcache2&pid=ImgDet&defcache=1&w=189&h=118&c=7&o=7&rm=3">
+      <h4>Mocha</h4>
+      <p>Chocolate-infused coffee topped with silky milk.</p>
+      <p class="price">₱120</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAKES (HORIZONTAL UNDER COFFEE) -->
+  <h3 class="menu-category">🍰 Cakes</h3>
+  <div class="menu-container cakes-row">
+    <div class="menu-card">
+      <img src="https://tse1.explicit.bing.net/th/id/OIP.CVzlzpq-Ph03Px7WXkdfTgHaHa?cb=defcache2&pid=ImgDet&defcache=1&w=189&h=189&c=7&o=7&rm=3">
+      <h4>Choco Butter</h4>
+      <p>Moist chocolate cake with rich buttery frosting.</p>
+      <p class="price">₱150</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.jF2-pGAtL2RyZt1qHqNaVgHaHa?cb=defcache2defcache=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h4>Cheese Cake</h4>
+      <p>Creamy cheesecake with smooth sweet flavor.</p>
+      <p class="price">₱170</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.Dh96EhvBYcOnOzuKRFgp6QHaE8?cb=defcache2&pid=ImgDet&defcache=1&w=189&h=126&c=7&o=7&rm=3">
+      <h4>Tiramisu</h4>
+      <p>Classic coffee-flavored Italian dessert.</p>
+      <p class="price">₱180</p>
+      <div class="quantity">
+        <button onclick="decrease(this)">−</button>
+        <span>0</span>
+        <button onclick="increase(this)">+</button>
+      </div>
+    </div>
+  </div>
+
+<!-- CART SECTION -->
+<div class="cart-container">
+  <h3>Your Cart</h3>
+  <ul id="cart-items">
+    <li>No items selected.</li>
+  </ul>
+  <p id="cart-total"></p>
+  <button id="place-order" class="btn">Place Order</button>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div id="receipt-modal" class="receipt-modal">
+  <div class="receipt-content">
+    <span class="close-btn" onclick="closeReceipt()">&times;</span>
+    <h3>Receipt</h3>
+    <ul id="receipt-items"></ul>
+    <p id="receipt-total"></p>
+  </div>
+</div>
+
+
+</section>
+
+<footer>
+  © 2026 CHILLAX. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CHILLAX | Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .receipt-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed #ccc;
+      padding: 15px 0;
+    }
+
+    .item-info strong {
+      font-size: 18px;
+    }
+
+    .item-actions button {
+      border: none;
+      background: #c7a17a;
+      color: #2b1d14;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0 3px;
+    }
+
+    .item-actions .remove {
+      background: #a94442;
+      color: #fff;
+    }
+
+    .receipt-total {
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .checkout-btn {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background: #2b1d14;
+      color: #f3e9dc;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .payment-options label {
+      display: block;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: #c7a17a;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">CHILLAX</div>
+  <nav>
+    <a href="menu.html">Back to Menu</a>
+  </nav>
+</header>
+
+<section class="section">
+  <h2 class="section-title">🧾 Order Summary</h2>
+  <div class="receipt-box" id="receipt"></div>
+</section>
+
+<footer>
+  © 2026 CHILLAX. All rights reserved.
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+  <div class="modal-content">
+    <h3>💳 Select Payment</h3>
+
+    <div class="payment-options">
+      <label><input type="radio" name="payment" checked> Cash</label>
+      <label><input type="radio" name="payment"> GCash</label>
+      <label><input type="radio" name="payment"> Maya</label>
+    </div>
+
+    <button class="confirm-btn" onclick="confirmCheckout()">Confirm Checkout</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="success-modal">
+  <div class="modal-content">
+    <h2>🎉 Order Successful!</h2>
+    <p>Your order has been placed.</p>
+    <button class="confirm-btn" onclick="finishOrder()">OK</button>
+  </div>
+</div>
+
+<script>
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const receipt = document.getElementById("receipt");
+
+  function renderOrders() {
+    if (orders.length === 0) {
+      receipt.innerHTML = "<p style='text-align:center;'>No orders.</p>";
+      return;
+    }
+
+    let total = 0;
+    let html = "";
+
+    orders.forEach((item, index) => {
+      const itemTotal = item.qty * item.price;
+      total += itemTotal;
+
+      html += `
+        <div class="receipt-item">
+          <div class="item-info">
+            <strong>${item.name}</strong><br>
+            ₱${item.price} × ${item.qty} = ₱${itemTotal}
+          </div>
+          <div class="item-actions">
+            <button onclick="changeQty(${index}, -1)">−</button>
+            <button onclick="changeQty(${index}, 1)">+</button>
+            <button class="remove" onclick="removeItem(${index})">×</button>
+          </div>
+        </div>
+      `;
+    });
+
+   html += `
+  <div class="receipt-total">Total: ₱${total}</div>
+
+  <button class="checkout-btn" onclick="changeOrder()">Change Order</button>
+  <button class="checkout-btn" style="margin-top:10px;background:#1f140d"
+    onclick="openCheckout()">Checkout</button>
+`;
+
+    
+
+    receipt.innerHTML = html;
+    localStorage.setItem("orders", JSON.stringify(orders));
+  }
+
+  function changeQty(index, amount) {
+    orders[index].qty += amount;
+    if (orders[index].qty <= 0) orders.splice(index, 1);
+    renderOrders();
+  }
+
+  function removeItem(index) {
+    orders.splice(index, 1);
+    renderOrders();
+  }
+
+  function openCheckout() {
+    document.getElementById("checkout-modal").style.display = "flex";
+  }
+
+  function confirmCheckout() {
+    document.getElementById("checkout-modal")
